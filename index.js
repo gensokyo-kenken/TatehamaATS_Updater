@@ -35,10 +35,10 @@ const configFilePath = path.join(baseDir, "ats_auto_updater_config.json");
     let filename;
     switch(true){
       case (config.type == "prod" && config.standalone):
-        filename = `TatehamaATS_${version}-beta-standalone.zip`;
+        filename = `TatehamaATS_${version}-standalone.zip`;
         break;
       case (config.type == "prod" && !config.standalone):
-        filename = `TatehamaATS_${version}-beta.zip`;
+        filename = `TatehamaATS_${version}.zip`;
         break;
       case (config.type == "dev" && config.standalone):
         filename = `TatehamaATS_${version}-dev-standalone.zip`;
