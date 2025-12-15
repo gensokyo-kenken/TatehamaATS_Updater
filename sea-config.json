@@ -1,0 +1,5 @@
+{
+  "main": "dist/bundle.js",
+  "output": "dist/TatehamaATS_Updater.blob",
+  "disableExperimentalSEAWarning": true
+}
