@@ -28,7 +28,7 @@ const configFilePath = path.join(baseDir, "ats_auto_updater_config.json");
     if (error.code !== 'ENOENT') throw error;
   }
   
-  if(currentVersion !== release.tag_name){
+  if(currentVersion !== `${config.type} ${config.standalone ? "standalone" : ""} ${release.tag_name}`){
     console.log(`アップデートが見つかりました: ${release.name}`);
 
     const version = release.tag_name.replaceAll(".", "_");
@@ -82,7 +82,7 @@ const configFilePath = path.join(baseDir, "ats_auto_updater_config.json");
     await Promise.all(extractionPromises);
     console.log("展開が完了しました。");
 
-    await fs.writeFile(versionFilePath, release.tag_name);
+    await fs.writeFile(versionFilePath, `${config.type} ${config.standalone ? "standalone" : ""} ${release.tag_name}`);
   }
 
   // 'detached: true' を指定することで、親プロセス (このスクリプト) から切り離して
